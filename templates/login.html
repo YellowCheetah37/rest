@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SR KING GLORY — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD581',
+        'on-primary': '#402D00',
+        'primary-container': '#E5B85B',
+        'on-primary-container': '#261900',
+        'secondary': '#45DFA4',
+        'on-secondary': '#003825',
+        'secondary-container': '#00BD85',
+        'on-secondary-container': '#002114',
+        'tertiary': '#CCDAFF',
+        'on-tertiary': '#092E66',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'warning': '#FBBF24',
+        'on-warning': '#2E1F00',
+        'background': '#090A0B',
+        'on-background': '#F5F2EB',
+        'surface': '#121314',
+        'surface-container-lowest': '#0D0E0F',
+        'surface-container-low': '#1B1C1D',
+        'surface-container': '#1F2021',
+        'surface-container-high': '#292A2B',
+        'surface-container-highest': '#343536',
+        'on-surface': '#F5F2EB',
+        'on-surface-variant': '#B8B5A9',
+        'outline': '#9A8F7E',
+        'outline-variant': '#343536',
+        'shadow': '#000000',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '280ms',
+        'surface-exit': '160ms',
+        'live-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'live-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'live-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Obsidian Champagne Glassmorphism & 0%-Lag GPU Motion */
+    .glass-surface {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(18, 19, 20, 0.50) 55%, rgba(13, 14, 15, 0.62) 100%);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 16px 40px -12px rgba(0, 0, 0, 0.65);
+    }
+    .ambient-backdrop {
+      background-image:
+        radial-gradient(ellipse 80% 36% at 15% 12%, rgba(255, 213, 129, 0.24), transparent 62%),
+        radial-gradient(ellipse 70% 32% at 88% 35%, rgba(69, 223, 164, 0.17), transparent 60%),
+        radial-gradient(ellipse 75% 30% at 30% 85%, rgba(204, 218, 255, 0.11), transparent 62%);
+    }
+
+    @keyframes panelRise {
+      from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes sheenSweep {
+      0%, 65% { transform: translate3d(-130%, 0, 0) skewX(-20deg); }
+      100% { transform: translate3d(260%, 0, 0) skewX(-20deg); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.75; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .anim-rise { animation: panelRise 360ms cubic-bezier(0.16, 1, 0.3, 1) both; will-change: transform, opacity; }
+    .anim-delay-1 { animation-delay: 50ms; }
+    .anim-delay-2 { animation-delay: 100ms; }
+    .sheen-layer { animation: sheenSweep 4800ms cubic-bezier(0.4, 0, 0.2, 1) infinite; will-change: transform; }
+    .live-ring { animation: pulseRing 1800ms cubic-bezier(0.2, 0.8, 0.2, 1) infinite; will-change: transform, opacity; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-rise, .sheen-layer, .live-ring { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen ambient-backdrop px-gutter-lg py-section flex flex-col justify-between max-w-md mx-auto">
+
+    <!-- Brand Header -->
+    <header class="anim-rise flex flex-col items-center text-center gap-gutter-md pt-gutter-lg">
+      <div class="relative w-20 h-20 rounded-xl overflow-hidden border border-primary/50 bg-surface-container-lowest/80 glass-surface p-1">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxZnM__U6FrYRNUIIsfjWG12ZJE8m5k72PvaxovrQBYDFg50tew6lYrEWvo2uVF_emdtbPc6cdGptxoOL8HESDckSmu_wl23H-cEZ9-J5tvJgWZ3Ci6GTNTNqH2nvp3Rb41j0hrZ1hwsnq5W9I_Cc8A0myQn6qhYLu05EQHAeqdSSAv6r8O8ih1wArmxAE1ctBMSUOcVZU8-GCZTy6GpViU3aee_9uu5WecFLL0cu0O97vcenWmRUaeA" onerror="this.onerror=null;this.src='/assets/guild-emblem.png';" alt="SR KING Crest" class="w-full h-full object-cover rounded-lg">
+      </div>
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <div id="gateway-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full glass-surface border border-outline-variant text-on-surface-variant font-mono text-mono-sm">
+          <span class="relative flex w-2 h-2">
+            <span id="gateway-ring" class="live-ring absolute inline-flex h-full w-full rounded-full bg-primary"></span>
+            <span id="gateway-dot" class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+          </span>
+          <span id="gateway-text" data-design-text-token="mono-sm">CHECKING GATEWAY...</span>
+        </div>
+        <h1 class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">
+          SR KING <span class="text-primary">GLORY</span>
+        </h1>
+        <p class="text-body-sm text-on-surface-variant max-w-xs text-pretty" data-design-text-token="body-sm">
+          Sign in to launch parallel guild squads and track live glory telemetry.
+        </p>
+      </div>
+    </header>
+
+    <!-- Frosted Glass Auth Card -->
+    <main class="my-auto py-gutter-xl">
+      <section class="anim-rise anim-delay-1 p-gutter-xl rounded-xl glass-surface border border-outline-variant/80 flex flex-col gap-gutter-lg">
+
+        <!-- Auth Mode Switcher -->
+        <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 p-gutter-xs rounded-lg bg-surface-container-lowest/70 border border-outline-variant">
+          <button type="button" role="tab" id="tab-login" aria-selected="true" onclick="setAuthMode('login')" class="py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Login</span>
+          </button>
+          <button type="button" role="tab" id="tab-signup" aria-selected="false" onclick="setAuthMode('register')" class="py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign Up</span>
+          </button>
+        </div>
+
+        <!-- Form -->
+        <form id="auth-form" onsubmit="handleAuth(event)" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Username</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-outline absolute left-gutter-md pointer-events-none">person</span>
+              <input id="auth-user" type="text" autocomplete="username" required placeholder="Enter username" class="w-full pl-11 pr-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest/65 border border-outline-variant text-on-surface text-body-md placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Password</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-outline absolute left-gutter-md pointer-events-none">lock</span>
+              <input id="auth-pass" type="password" autocomplete="current-password" required placeholder="••••••••••••" class="w-full pl-11 pr-11 py-gutter-sm rounded-md bg-surface-container-lowest/65 border border-outline-variant text-on-surface text-body-md placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none transition-colors duration-state-change">
+              <button type="button" onclick="togglePassword('auth-pass','pass-eye')" aria-label="Toggle password visibility" class="absolute right-gutter-sm p-gutter-xs rounded-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+                <span id="pass-eye" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <label id="confirm-wrap" hidden class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Confirm Password</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-outline absolute left-gutter-md pointer-events-none">verified_user</span>
+              <input id="auth-confirm" type="password" autocomplete="new-password" placeholder="Re-enter password" class="w-full pl-11 pr-11 py-gutter-sm rounded-md bg-surface-container-lowest/65 border border-outline-variant text-on-surface text-body-md placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none transition-colors duration-state-change">
+              <button type="button" onclick="togglePassword('auth-confirm','confirm-eye')" aria-label="Toggle confirm password visibility" class="absolute right-gutter-sm p-gutter-xs rounded-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+                <span id="confirm-eye" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div id="auth-err" role="alert" class="min-h-[18px] text-center font-label text-body-sm text-error"></div>
+
+          <button id="auth-submit-btn" type="submit" class="relative overflow-hidden w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:bg-primary-container active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed">
+            <span class="sheen-layer pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent"></span>
+            <span id="auth-submit-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            <span id="auth-submit-label" data-design-text-token="label-lg">Sign In to SR KING</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer Trust Pill -->
+    <footer class="anim-rise anim-delay-2 text-center">
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full glass-surface border border-outline-variant text-on-surface-variant text-body-sm">
+        <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">verified_user</span>
+        <span data-design-text-token="body-sm">SR KING Encrypted Session • v5.2</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-root" aria-live="polite" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-max max-w-[90vw] pointer-events-none"></div>
+
+  <script>
+    let authMode = 'login';
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const loginTab = document.getElementById('tab-login');
+      const signupTab = document.getElementById('tab-signup');
+      const confirmWrap = document.getElementById('confirm-wrap');
+      const confirmInp = document.getElementById('auth-confirm');
+      const submitLabel = document.getElementById('auth-submit-label');
+      const submitIcon = document.getElementById('auth-submit-icon');
+      document.getElementById('auth-err').textContent = '';
+
+      if (mode === 'login') {
+        loginTab.className = 'py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change';
+        signupTab.className = 'py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+        loginTab.setAttribute('aria-selected', 'true');
+        signupTab.setAttribute('aria-selected', 'false');
+        confirmWrap.hidden = true;
+        confirmInp.required = false;
+        confirmInp.value = '';
+        submitIcon.textContent = 'login';
+        submitLabel.textContent = 'Sign In to SR KING';
+      } else {
+        signupTab.className = 'py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change';
+        loginTab.className = 'py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+        signupTab.setAttribute('aria-selected', 'true');
+        loginTab.setAttribute('aria-selected', 'false');
+        confirmWrap.hidden = false;
+        confirmInp.required = true;
+        submitIcon.textContent = 'person_add';
+        submitLabel.textContent = 'Create SR KING Account';
+      }
+    }
+
+    function togglePassword(inputId, iconId) {
+      const inp = document.getElementById(inputId);
+      const eye = document.getElementById(iconId);
+      if (!inp || !eye) return;
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        eye.textContent = 'visibility_off';
+      } else {
+        inp.type = 'password';
+        eye.textContent = 'visibility';
+      }
+    }
+
+    async function handleAuth(e) {
+      e.preventDefault();
+      const username = document.getElementById('auth-user').value.trim();
+      const password = document.getElementById('auth-pass').value;
+      const errEl = document.getElementById('auth-err');
+      const btn = document.getElementById('auth-submit-btn');
+      const label = document.getElementById('auth-submit-label');
+      errEl.textContent = '';
+
+      if (!username || !password) {
+        errEl.textContent = 'Username and password are required.';
+        return;
+      }
+
+      if (authMode === 'register') {
+        const confirm = document.getElementById('auth-confirm').value;
+        if (password !== confirm) {
+          errEl.textContent = 'Passwords do not match.';
+          showToast('Passwords do not match', 'error');
+          return;
+        }
+        if (password.length < 4) {
+          errEl.textContent = 'Password must be at least 4 characters.';
+          return;
+        }
+      }
+
+      btn.disabled = true;
+      const prevText = label.textContent;
+      label.textContent = authMode === 'login' ? 'Signing In...' : 'Creating Account...';
+
+      try {
+        const endpoint = authMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+        const r = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const d = await r.json();
+
+        if (d.ok) {
+          if (authMode === 'register') {
+            const r2 = await fetch('/api/auth/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ username, password })
+            });
+            const d2 = await r2.json();
+            if (d2.ok) {
+              showToast('Account created — redirecting...', 'success');
+              location.href = '/dashboard';
+              return;
+            }
+            errEl.textContent = d2.error || 'Account created; please sign in.';
+            setAuthMode('login');
+            return;
+          }
+          showToast('Signed in as ' + username, 'success');
+          location.href = '/dashboard';
+          return;
+        }
+        errEl.textContent = d.error || 'Authentication failed';
+        showToast(d.error || 'Authentication failed', 'error');
+      } catch (ex) {
+        errEl.textContent = 'Network error — server unreachable.';
+        showToast('Network error', 'error');
+      } finally {
+        btn.disabled = false;
+        label.textContent = prevText;
+      }
+    }
+
+    function showToast(msg, type) {
+      const root = document.getElementById('toast-root');
+      const color = type === 'success'
+        ? 'border-secondary/40 text-secondary'
+        : (type === 'error' ? 'border-error/40 text-error' : 'border-primary/40 text-primary');
+      const el = document.createElement('div');
+      el.className = 'anim-rise px-gutter-lg py-gutter-sm rounded-full glass-surface border ' + color + ' font-label text-label-sm shadow-lg';
+      el.textContent = msg;
+      root.innerHTML = '';
+      root.appendChild(el);
+      setTimeout(() => { if (root.contains(el)) el.remove(); }, 2800);
+    }
+
+    async function checkGateway() {
+      const badge = document.getElementById('gateway-badge');
+      const ring = document.getElementById('gateway-ring');
+      const dot = document.getElementById('gateway-dot');
+      const txt = document.getElementById('gateway-text');
+      try {
+        const r = await fetch('/api/ping');
+        if (r.ok) {
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full glass-surface border border-secondary/35 text-secondary font-mono text-mono-sm';
+          ring.className = 'live-ring absolute inline-flex h-full w-full rounded-full bg-secondary';
+          dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-secondary';
+          txt.textContent = 'GATEWAY ONLINE';
+          return;
+        }
+      } catch (_) {}
+      badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full glass-surface border border-error/40 text-error font-mono text-mono-sm';
+      ring.className = 'hidden';
+      dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-error';
+      txt.textContent = 'GATEWAY OFFLINE';
+    }
+
+    checkGateway();
+  </script>
+
+</body></html>

@@ -1,0 +1,1225 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SR KING GLORY — Control Panel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD581',
+        'on-primary': '#402D00',
+        'primary-container': '#E5B85B',
+        'on-primary-container': '#261900',
+        'secondary': '#45DFA4',
+        'on-secondary': '#003825',
+        'secondary-container': '#00BD85',
+        'on-secondary-container': '#002114',
+        'tertiary': '#CCDAFF',
+        'on-tertiary': '#092E66',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'warning': '#FBBF24',
+        'on-warning': '#2E1F00',
+        'background': '#090A0B',
+        'on-background': '#F5F2EB',
+        'surface': '#121314',
+        'surface-container-lowest': '#0D0E0F',
+        'surface-container-low': '#1B1C1D',
+        'surface-container': '#1F2021',
+        'surface-container-high': '#292A2B',
+        'surface-container-highest': '#343536',
+        'on-surface': '#F5F2EB',
+        'on-surface-variant': '#B8B5A9',
+        'outline': '#9A8F7E',
+        'outline-variant': '#343536',
+        'shadow': '#000000',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '280ms',
+        'surface-exit': '160ms',
+        'live-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'live-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'live-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Obsidian Champagne Glassmorphism & 0%-Lag GPU-Composited Motion */
+    .glass-surface {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(18, 19, 20, 0.52) 55%, rgba(13, 14, 15, 0.64) 100%);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    }
+    .glass-dock {
+      background: rgba(13, 14, 15, 0.58);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+    .ambient-backdrop {
+      background-image:
+        radial-gradient(ellipse 75% 28% at 12% 6%, rgba(255, 213, 129, 0.22), transparent 62%),
+        radial-gradient(ellipse 65% 24% at 92% 24%, rgba(69, 223, 164, 0.16), transparent 60%),
+        radial-gradient(ellipse 70% 28% at 18% 58%, rgba(204, 218, 255, 0.10), transparent 62%),
+        radial-gradient(ellipse 75% 26% at 85% 86%, rgba(255, 213, 129, 0.16), transparent 62%);
+    }
+
+    @keyframes panelRise {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.99); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.75; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    @keyframes sheenSweep {
+      0%, 65% { transform: translate3d(-130%, 0, 0) skewX(-20deg); }
+      100% { transform: translate3d(260%, 0, 0) skewX(-20deg); }
+    }
+
+    .anim-rise { animation: panelRise 340ms cubic-bezier(0.16, 1, 0.3, 1) both; will-change: transform, opacity; }
+    .anim-delay-1 { animation-delay: 45ms; }
+    .anim-delay-2 { animation-delay: 90ms; }
+    .anim-delay-3 { animation-delay: 135ms; }
+    .live-ring { animation: pulseRing 1800ms cubic-bezier(0.2, 0.8, 0.2, 1) infinite; will-change: transform, opacity; }
+    .sheen-layer { animation: sheenSweep 4800ms cubic-bezier(0.4, 0, 0.2, 1) infinite; will-change: transform; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-rise, .live-ring, .sheen-layer { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen ambient-backdrop pb-28">
+    <!-- Sticky Frosted Glass Topbar -->
+    <header class="sticky top-0 z-40 glass-dock border-b border-outline-variant">
+      <div class="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-10 h-10 rounded-md overflow-hidden border border-primary/40 bg-surface-container-lowest shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxZnM__U6FrYRNUIIsfjWG12ZJE8m5k72PvaxovrQBYDFg50tew6lYrEWvo2uVF_emdtbPc6cdGptxoOL8HESDckSmu_wl23H-cEZ9-J5tvJgWZ3Ci6GTNTNqH2nvp3Rb41j0hrZ1hwsnq5W9I_Cc8A0myQn6qhYLu05EQHAeqdSSAv6r8O8ih1wArmxAE1ctBMSUOcVZU8-GCZTy6GpViU3aee_9uu5WecFLL0cu0O97vcenWmRUaeA" onerror="this.onerror=null;this.src='/assets/guild-emblem.png';" alt="SR KING Crest" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <h1 class="font-headline text-headline-md text-on-surface tracking-tight truncate" data-design-text-token="headline-md">
+              SR KING <span class="text-primary">GLORY</span>
+            </h1>
+            <span role="status" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary/15 border border-primary/30 text-primary font-mono text-mono-sm">
+              <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">workspace_premium</span>
+              <span data-design-text-token="mono-sm">PRO</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="/index" title="Live Indexer" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low/80 border border-outline-variant text-on-surface-variant hover:text-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">analytics</span>
+            <span>Indexer</span>
+          </a>
+          <a id="topbar-admin-link" href="/admin-panel" hidden title="Admin Panel" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary/15 border border-primary/30 text-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
+            <span>Admin</span>
+          </a>
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-low/80 border border-outline-variant">
+            <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">toll</span>
+            <span id="header-credits" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">—</span>
+            <span class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">credits</span>
+          </div>
+          <button type="button" onclick="switchTab('account')" aria-label="Open SR KING account settings" class="w-9 h-9 rounded-full bg-primary text-on-primary font-headline text-label-lg flex items-center justify-center border border-primary/80 transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span id="header-avatar" data-design-text-token="label-lg">—</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Command Shell -->
+    <main class="max-w-5xl mx-auto px-gutter-lg pt-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- TAB: HOME -->
+      <section id="panel-home" role="tabpanel" aria-labelledby="tab-home" class="flex flex-col gap-gutter-xl">
+
+        <!-- Buy Credits Interactive Glass Banner -->
+        <a href="#coupons" onclick="event.preventDefault(); switchTab('coupons')" class="anim-rise relative overflow-hidden flex items-center justify-between gap-gutter-md p-gutter-lg rounded-lg glass-surface border border-primary/30 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="sheen-layer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-primary/10 to-transparent"></div>
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-md bg-primary/15 border border-primary/30 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_card</span>
+            </div>
+            <div class="min-w-0">
+              <div class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Top Up SR KING Credits</div>
+              <div class="flex flex-wrap items-center gap-gutter-md text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                <span>Redeem official SR KING voucher codes for instant squad balance</span>
+              </div>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <!-- Launch New Guild Card -->
+        <article class="anim-rise anim-delay-1 p-gutter-xl rounded-lg glass-surface border border-outline-variant flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between gap-gutter-md flex-wrap">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-primary/15 border border-primary/30 text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bolt</span>
+              </div>
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Launch New Guild</h2>
+                <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Configure region, target Clan ID, and parallel squad size</p>
+              </div>
+            </div>
+
+            <!-- 3-Step Indicator -->
+            <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest/70 border border-outline-variant">
+              <span class="inline-flex items-center gap-gutter-xs text-label-sm text-primary" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                1. Guild
+              </span>
+              <span class="text-outline" aria-hidden="true">/</span>
+              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">2. Squad</span>
+              <span class="text-outline" aria-hidden="true">/</span>
+              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">3. Deploy</span>
+            </div>
+          </header>
+
+          <form onsubmit="handleLaunch(event)" class="flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Server Region</span>
+                <select id="launch-region" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest/80 border border-outline-variant text-on-surface text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+                  <option value="IND">IND — India</option>
+                  <option value="BD">BD — Bangladesh</option>
+                  <option value="ID">ID — Indonesia</option>
+                  <option value="ME">ME — Middle East</option>
+                  <option value="PK">PK — Pakistan</option>
+                  <option value="BR">BR — Brazil</option>
+                  <option value="SG">SG — Singapore</option>
+                  <option value="TH">TH — Thailand</option>
+                  <option value="VN">VN — Vietnam</option>
+                  <option value="NA">NA — North America</option>
+                  <option value="EU">EU — Europe</option>
+                  <option value="RU">RU — Russia</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Clan ID</span>
+                <input id="launch-clan" type="text" inputmode="numeric" required placeholder="Enter Clan ID" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest/80 border border-outline-variant text-on-surface font-mono text-body-md placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Squad Size</span>
+                <select id="launch-bots" onchange="updateLaunchButton()" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest/80 border border-outline-variant text-on-surface text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+                  <option value="1">1 Bot</option>
+                  <option value="2">2 Bots</option>
+                  <option value="3">3 Bots</option>
+                  <option value="4" selected>4 Bots (Full Squad)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest/70 border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm text-body-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="body-sm">Isolated 4-bot UDP squads run in parallel with live glory tracking.</span>
+              </div>
+              <div class="px-gutter-sm py-gutter-xs rounded-xs bg-primary/15 border border-primary/30 font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">
+                Cost: <span id="launch-cost">4 credits</span>
+              </div>
+            </div>
+
+            <button id="launch-submit-btn" type="submit" class="relative overflow-hidden w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg border border-primary/80 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95 disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="sheen-layer pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-on-primary/15 to-transparent"></span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">rocket_launch</span>
+              <span id="launch-btn-text" data-design-text-token="label-lg">Launch Squad Now</span>
+            </button>
+          </form>
+        </article>
+
+        <!-- My Guilds Telemetry Section (100% Live) -->
+        <section class="anim-rise anim-delay-2 p-gutter-xl rounded-lg glass-surface border border-outline-variant flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between gap-gutter-md flex-wrap">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-secondary/15 border border-secondary/30 text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">My Guilds</h2>
+                <span role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-xs bg-primary/15 border border-primary/30 text-primary font-mono text-mono-sm tabular-nums">
+                  <span id="visible-guild-count" data-design-text-token="mono-sm">0</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <span id="last-synced-label" class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">Syncing...</span>
+              <button type="button" onclick="manualRefresh()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-surface-container-low/80 text-on-surface font-label text-label-sm border border-outline-variant transition-transform duration-state-change ease-state-change hover:border-primary/50 active:scale-95">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">sync</span>
+                <span data-design-text-token="label-sm">Refresh</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Filter Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md p-gutter-sm rounded-md bg-surface-container-lowest/70 border border-outline-variant">
+            <div role="tablist" aria-label="Squad status filters" class="flex flex-wrap items-center gap-gutter-xs">
+              <button role="tab" aria-selected="true" onclick="filterSquads('all', this)" class="sq-filter-btn px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-transform duration-state-change active:scale-95">
+                <span data-design-text-token="label-sm">All</span>
+              </button>
+              <button role="tab" aria-selected="false" onclick="filterSquads('match', this)" class="sq-filter-btn px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">In Match</span>
+              </button>
+              <button role="tab" aria-selected="false" onclick="filterSquads('search', this)" class="sq-filter-btn px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Searching</span>
+              </button>
+              <button role="tab" aria-selected="false" onclick="filterSquads('paused', this)" class="sq-filter-btn px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Paused</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm flex-1 sm:flex-initial justify-end">
+              <div class="relative flex items-center flex-1 sm:w-48">
+                <span aria-hidden="true" class="material-symbols-outlined text-body-md text-outline absolute left-gutter-sm pointer-events-none">search</span>
+                <input id="squad-search" type="search" oninput="renderGuildGrid()" placeholder="Search guild..." class="w-full pl-8 pr-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface text-body-sm placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </div>
+              <button type="button" id="pause-all-btn" onclick="togglePauseAllUser()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm transition-transform duration-state-change hover:border-primary/50 active:scale-95">
+                <span id="pause-all-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">pause_circle</span>
+                <span id="pause-all-label" data-design-text-token="label-sm">Pause All</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Guild Cards Grid (Populated live from /api/stats + /api/teams) -->
+          <div id="guild-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <div class="lg:col-span-2 p-gutter-xl rounded-lg bg-surface-container-lowest/60 border border-outline-variant text-center text-body-sm text-on-surface-variant">
+              Loading live squad telemetry...
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- TAB: COUPONS -->
+      <section id="panel-coupons" role="tabpanel" aria-labelledby="tab-coupons" hidden class="flex flex-col gap-gutter-lg">
+        <article class="anim-rise p-gutter-xl rounded-lg glass-surface border border-outline-variant flex flex-col gap-gutter-lg max-w-xl mx-auto w-full">
+          <header class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-primary/15 border border-primary/30 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Redeem SR KING Coupon</h2>
+              <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Enter an official SR KING voucher code to add credits instantly.</p>
+            </div>
+          </header>
+          <form onsubmit="redeemCoupon(event)" class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Coupon Code</span>
+              <input id="coupon-code" type="text" required placeholder="SRK-XXXXXXXX" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest/80 border border-outline-variant text-on-surface font-mono uppercase text-body-md placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </label>
+            <div id="redeem-msg" class="text-body-sm font-label min-h-[18px]"></div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change active:scale-95">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg">Redeem Code</span>
+            </button>
+          </form>
+        </article>
+      </section>
+
+      <!-- TAB: HISTORY -->
+      <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden class="flex flex-col gap-gutter-lg">
+        <article class="anim-rise p-gutter-xl rounded-lg glass-surface border border-outline-variant flex flex-col gap-gutter-md max-w-2xl mx-auto w-full">
+          <header class="flex items-center justify-between gap-gutter-md mb-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-primary/15 border border-primary/30 text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+              </div>
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Launch &amp; Credit History</h2>
+                <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Your actual SR KING squad deployments.</p>
+              </div>
+            </div>
+            <button type="button" onclick="loadHistory()" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm">Refresh</button>
+          </header>
+          <div id="history-list" class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-md rounded-md bg-surface-container-low/70 border border-outline-variant text-center text-body-sm text-on-surface-variant">
+              Loading history...
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB: ACCOUNT -->
+      <section id="panel-account" role="tabpanel" aria-labelledby="tab-account" hidden class="flex flex-col gap-gutter-lg">
+        <article class="anim-rise p-gutter-xl rounded-lg glass-surface border border-outline-variant flex flex-col gap-gutter-lg max-w-xl mx-auto w-full">
+          <header class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div id="acc-avatar" class="w-12 h-12 rounded-full bg-primary text-on-primary font-headline text-headline-md flex items-center justify-center shrink-0">—</div>
+              <div class="min-w-0">
+                <h2 id="acc-username" class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">—</h2>
+                <p id="acc-role" class="font-mono text-body-sm text-secondary" data-design-text-token="body-sm">SR KING • Active Session</p>
+              </div>
+            </div>
+            <button type="button" onclick="logout()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-error-container/70 border border-error/40 text-on-error-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+              <span>Logout</span>
+            </button>
+          </header>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-md rounded-md bg-surface-container-low/70 border border-outline-variant">
+              <div class="text-label-sm text-outline" data-design-text-token="label-sm">Credits Balance</div>
+              <div id="acc-credits" class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">—</div>
+            </div>
+            <div class="p-gutter-md rounded-md bg-surface-container-low/70 border border-outline-variant">
+              <div class="text-label-sm text-outline" data-design-text-token="label-sm">Active Squads</div>
+              <div id="acc-squads" class="font-mono text-mono-lg text-secondary tabular-nums" data-design-text-token="mono-lg">0</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <a href="/index" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">analytics</span>
+              <span>Live Indexer</span>
+            </a>
+            <a id="acc-admin-link" href="/admin-panel" hidden class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm rounded-md bg-primary/15 border border-primary/35 text-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
+              <span>Admin Panel</span>
+            </a>
+          </div>
+
+          <form onsubmit="changePassword(event)" class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+            <h3 class="font-headline text-title-md text-on-surface">Update Account Password</h3>
+            <input id="pw-old" type="password" required placeholder="Current password" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest/80 border border-outline-variant text-on-surface text-body-sm placeholder:text-outline focus:border-primary focus:outline-none">
+            <input id="pw-new" type="password" required placeholder="New password (min 4 chars)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest/80 border border-outline-variant text-on-surface text-body-sm placeholder:text-outline focus:border-primary focus:outline-none">
+            <input id="pw-confirm" type="password" required placeholder="Confirm new password" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest/80 border border-outline-variant text-on-surface text-body-sm placeholder:text-outline focus:border-primary focus:outline-none">
+            <div id="pw-msg" class="text-body-sm font-label min-h-[18px]"></div>
+            <button type="submit" class="w-full px-gutter-xl py-gutter-md rounded-md bg-surface-container-high border border-outline-variant hover:border-primary/50 text-on-surface font-label text-label-lg transition-transform duration-state-change active:scale-95">
+              <span data-design-text-token="label-lg">Update Account Password</span>
+            </button>
+          </form>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Floating Glass Bottom Dock -->
+  <nav aria-label="Main navigation" class="fixed bottom-gutter-md inset-x-gutter-lg z-40 max-w-md mx-auto rounded-xl glass-dock border border-outline-variant p-gutter-xs">
+    <div role="tablist" class="grid grid-cols-4 gap-gutter-xs">
+      <button role="tab" id="tab-home" aria-selected="true" aria-controls="panel-home" onclick="switchTab('home')" class="nav-dock-btn flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-lg bg-primary/15 text-primary border border-primary/30 transition-transform duration-state-change active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </button>
+      <button role="tab" id="tab-coupons" aria-selected="false" aria-controls="panel-coupons" onclick="switchTab('coupons')" class="nav-dock-btn flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-lg text-on-surface-variant hover:text-on-surface border border-transparent transition-transform duration-state-change active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Coupons</span>
+      </button>
+      <button role="tab" id="tab-history" aria-selected="false" aria-controls="panel-history" onclick="switchTab('history')" class="nav-dock-btn flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-lg text-on-surface-variant hover:text-on-surface border border-transparent transition-transform duration-state-change active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+      </button>
+      <button role="tab" id="tab-account" aria-selected="false" aria-controls="panel-account" onclick="switchTab('account')" class="nav-dock-btn flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-lg text-on-surface-variant hover:text-on-surface border border-transparent transition-transform duration-state-change active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Account</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Squad Credentials Modal (100% Live from /api/user/squad_info) -->
+  <div id="squad-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-background/80 backdrop-blur-md">
+    <div class="w-full max-w-md max-h-[85vh] overflow-y-auto p-gutter-xl rounded-lg glass-surface border border-outline-variant flex flex-col gap-gutter-md anim-rise">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="min-w-0">
+          <h3 id="modal-guild-name" class="font-headline text-headline-md text-on-surface truncate">Squad Credentials</h3>
+          <p id="modal-guild-meta" class="font-mono text-mono-sm text-primary">Loading...</p>
+        </div>
+        <button type="button" onclick="closeSquadModal()" aria-label="Close modal" class="w-9 h-9 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="squad-modal-body" class="flex flex-col gap-gutter-sm font-mono text-body-sm text-on-surface-variant"></div>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button id="squad-copy-all-btn" type="button" onclick="copyAllSquadCredentials()" class="py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-sm">Copy All</button>
+        <button id="squad-download-btn" type="button" onclick="downloadSquadInfo()" class="py-gutter-sm rounded-md bg-surface-container-high border border-primary/35 text-primary font-label text-label-sm">Download .txt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Launch Progress Modal (100% Live from /api/progress) -->
+  <div id="launch-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-background/80 backdrop-blur-md">
+    <div class="w-full max-w-md p-gutter-xl rounded-xl glass-surface border border-primary/35 flex flex-col gap-gutter-md anim-rise">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-headline text-headline-md text-on-surface">Deploying SR KING Squad</h3>
+          <p id="lm-meta" class="font-mono text-mono-sm text-primary">—</p>
+        </div>
+        <span id="lm-elapsed" class="font-mono text-mono-sm text-secondary tabular-nums">0:00</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden border border-outline-variant">
+        <div id="lm-bar" class="h-full bg-primary transition-all duration-300" style="width:12%"></div>
+      </div>
+      <div class="flex items-center justify-between font-mono text-mono-sm">
+        <span id="lm-stage" class="text-on-surface-variant truncate">Initializing...</span>
+        <span id="lm-count" class="text-primary shrink-0">0/4</span>
+      </div>
+      <button type="button" onclick="closeLaunchModal()" class="w-full py-gutter-sm rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">Hide Window</button>
+    </div>
+  </div>
+
+  <!-- Confirm Action Modal -->
+  <div id="confirm-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-background/80 backdrop-blur-md">
+    <div class="w-full max-w-sm p-gutter-xl rounded-xl glass-surface border border-outline-variant flex flex-col gap-gutter-md anim-rise">
+      <h3 id="cm-title" class="font-headline text-title-md text-on-surface">Confirm Action</h3>
+      <p id="cm-msg" class="text-body-sm text-on-surface-variant"></p>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button id="cm-no" type="button" class="py-gutter-sm rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">Cancel</button>
+        <button id="cm-yes" type="button" class="py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Notice Modal -->
+  <div id="notice-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-background/80 backdrop-blur-md">
+    <div class="w-full max-w-md p-gutter-xl rounded-xl glass-surface border border-primary/40 flex flex-col gap-gutter-md anim-rise">
+      <div class="flex items-center gap-gutter-sm text-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+        <h3 id="notice-title" class="font-headline text-title-md text-on-surface">Announcement</h3>
+      </div>
+      <p id="notice-msg" class="text-body-md text-on-surface-variant whitespace-pre-wrap"></p>
+      <button type="button" onclick="dismissNoticeModal()" class="w-full py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg">Got it</button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-wrap" aria-live="polite" class="fixed top-20 right-gutter-lg z-50 flex flex-col gap-gutter-sm pointer-events-none"></div>
+
+  <script>
+    const CREST_URL = 'https://lh3.googleusercontent.com/aida/ALJJyrAxZnM__U6FrYRNUIIsfjWG12ZJE8m5k72PvaxovrQBYDFg50tew6lYrEWvo2uVF_emdtbPc6cdGptxoOL8HESDckSmu_wl23H-cEZ9-J5tvJgWZ3Ci6GTNTNqH2nvp3Rb41j0hrZ1hwsnq5W9I_Cc8A0myQn6qhYLu05EQHAeqdSSAv6r8O8ih1wArmxAE1ctBMSUOcVZU8-GCZTy6GpViU3aee_9uu5WecFLL0cu0O97vcenWmRUaeA';
+    let me = { username: '', credits: 0, is_admin: false, guilds: [] };
+    let currentTeams = [];
+    let currentBots = [];
+    let lastLogs = [];
+    let lastStats = {};
+    let lastBotFetch = 0;
+    let currentFilter = 'all';
+    let isLoadingBots = false;
+    let currentSquadExport = null;
+    let launchTimerInt = null;
+    let launchPollInt = null;
+    let launchStartedAt = 0;
+    let clanRetryAt = new Map();
+    let clanNameCache = new Map();
+
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function fmtNum(n) {
+      const v = Number(n || 0);
+      if (v >= 100000) return (v / 1000).toFixed(1) + 'k';
+      return v.toLocaleString();
+    }
+    function fmtUptime(s) {
+      s = Math.max(0, Math.floor(Number(s || 0)));
+      if (s < 60) return s + 's';
+      if (s < 3600) return Math.floor(s / 60) + 'm';
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      return h < 24 ? (h + 'h ' + m + 'm') : (Math.floor(h / 24) + 'd ' + (h % 24) + 'h');
+    }
+
+    function switchTab(name) {
+      const panels = ['home', 'coupons', 'history', 'account'];
+      panels.forEach(p => {
+        const panel = document.getElementById('panel-' + p);
+        const btn = document.getElementById('tab-' + p);
+        const active = p === name;
+        if (panel) panel.hidden = !active;
+        if (btn) {
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = active
+            ? 'nav-dock-btn flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-lg bg-primary/15 text-primary border border-primary/30 transition-transform duration-state-change active:scale-95'
+            : 'nav-dock-btn flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-lg text-on-surface-variant hover:text-on-surface border border-transparent transition-transform duration-state-change active:scale-95';
+        }
+      });
+      if (name === 'history') loadHistory();
+      if (name === 'account') loadMe();
+    }
+
+    async function loadMe() {
+      try {
+        const r = await fetch('/api/auth/me');
+        const d = await r.json();
+        if (!d.ok) { location.href = '/'; return false; }
+        me = d;
+        const initials = (d.username || 'U').slice(0, 2).toUpperCase();
+        document.getElementById('header-credits').textContent = Number(d.credits || 0).toLocaleString();
+        document.getElementById('header-avatar').textContent = initials;
+        document.getElementById('acc-avatar').textContent = initials;
+        document.getElementById('acc-username').textContent = d.username;
+        document.getElementById('acc-role').textContent = (d.is_admin ? 'SR KING ADMIN' : 'SR KING PRO') + ' • Active Session';
+        document.getElementById('acc-credits').textContent = Number(d.credits || 0).toLocaleString();
+        document.getElementById('topbar-admin-link').hidden = !d.is_admin;
+        document.getElementById('acc-admin-link').hidden = !d.is_admin;
+        updateLaunchButton();
+        return true;
+      } catch (_) {
+        location.href = '/';
+        return false;
+      }
+    }
+
+    function updateLaunchButton() {
+      const count = parseInt(document.getElementById('launch-bots').value, 10) || 1;
+      document.getElementById('launch-cost').textContent = count + (count === 1 ? ' credit' : ' credits');
+      const btn = document.getElementById('launch-submit-btn');
+      const txt = document.getElementById('launch-btn-text');
+      if (btn.dataset.loading === 'true') return;
+      if (Number(me.credits || 0) >= count) {
+        btn.disabled = false;
+        txt.textContent = 'Launch Squad Now';
+      } else {
+        btn.disabled = true;
+        txt.textContent = 'Insufficient Credits (Need ' + count + ', Have ' + Number(me.credits || 0) + ')';
+      }
+    }
+
+    function isBotAlive(st) {
+      return ['ONLINE', 'IN_MATCH', 'SEARCHING', 'IN_TEAM', 'JOINING', 'CONNECTING'].some(k => st.includes(k));
+    }
+
+    async function loadBots() {
+      if (isLoadingBots) return;
+      isLoadingBots = true;
+      try {
+        const [sr, tr] = await Promise.all([fetch('/api/stats'), fetch('/api/teams')]);
+        const d = await sr.json();
+        const td = await tr.json();
+        lastStats = d || {};
+        currentBots = d.accounts || [];
+        lastLogs = d.logs || [];
+        lastBotFetch = Date.now();
+
+        const teams = (td && td.ok && td.teams) ? td.teams : [];
+        const myGuildIds = new Set((me.guilds || []).map(g => String(g.guild_id || g.clan_id || '')));
+        let myTeams = me.is_admin
+          ? teams
+          : teams.filter(t => myGuildIds.has(String(t.clan_id || t.group_id || t.guild_id || '')));
+        if (!me.is_admin && myTeams.length === 0 && myGuildIds.size === 0 && teams.length > 0) {
+          myTeams = teams;
+        }
+
+        const seen = new Set();
+        await Promise.all(myTeams.map(async team => {
+          const clanId = String(team.clan_id || team.guild_id || '');
+          const sc = (d.clans && d.clans[clanId]) || null;
+          if (sc && sc.clan_name) {
+            team.clan_info = Object.assign({}, team.clan_info || {}, sc);
+            team.clan_name = sc.clan_name;
+          }
+          const alreadySynced = Boolean(team.clan_info && team.clan_info.sync_ok && !/^Guild\s+\d+$/i.test(String(team.clan_name || '')));
+          if (alreadySynced && clanNameCache.has(clanId)) {
+            team.clan_name = clanNameCache.get(clanId);
+            return;
+          }
+          if (!clanId || seen.has(clanId) || Date.now() < (clanRetryAt.get(clanId) || 0)) return;
+          seen.add(clanId);
+          clanRetryAt.set(clanId, Date.now() + (alreadySynced ? 25000 : 6000));
+          try {
+            const cr = await fetch('/api/clan/info?clan_id=' + encodeURIComponent(clanId) + '&region=' + encodeURIComponent(team.region || 'BD'));
+            const cd = await cr.json();
+            if (cd.ok && cd.clan_name) {
+              team.clan_name = cd.clan_name;
+              team.clan_info = cd;
+              if (cd.sync_ok) clanNameCache.set(clanId, cd.clan_name);
+            }
+          } catch (_) {}
+        }));
+
+        currentTeams = myTeams;
+        document.getElementById('acc-squads').textContent = String(myTeams.length);
+        const allPaused = myTeams.length > 0 && myTeams.every(t => (t.bots_live || []).length > 0 && (t.bots_live || []).every(b => b.is_paused || String(b.status || '').toUpperCase() === 'PAUSED'));
+        document.getElementById('pause-all-icon').textContent = allPaused ? 'play_circle' : 'pause_circle';
+        document.getElementById('pause-all-label').textContent = allPaused ? 'Resume All' : 'Pause All';
+
+        renderGuildGrid();
+      } catch (_) {}
+      finally { isLoadingBots = false; }
+    }
+
+    function filterSquads(status, btn) {
+      currentFilter = status;
+      document.querySelectorAll('.sq-filter-btn').forEach(b => {
+        b.setAttribute('aria-selected', 'false');
+        b.className = 'sq-filter-btn px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'sq-filter-btn px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-transform duration-state-change active:scale-95';
+      renderGuildGrid();
+    }
+
+    function renderGuildGrid() {
+      const grid = document.getElementById('guild-grid');
+      const q = (document.getElementById('squad-search')?.value || '').trim().toLowerCase();
+
+      const accById = {};
+      currentBots.forEach(a => {
+        if (a.uid) accById[String(a.uid)] = a;
+        if (a.auth_uid) accById[String(a.auth_uid)] = a;
+      });
+
+      const filtered = currentTeams.filter(t => {
+        const bots = t.bots_live || [];
+        const am = Number(t.active_matches || 0);
+        const allP = bots.length > 0 && bots.every(b => b.is_paused || String(b.status || '').toUpperCase() === 'PAUSED');
+        const searching = bots.some(b => String(b.status || '').toUpperCase().includes('SEARCH'));
+        if (currentFilter === 'match' && !(am > 0 || bots.some(b => String(b.status || '').toUpperCase().includes('IN_MATCH')))) return false;
+        if (currentFilter === 'search' && !searching) return false;
+        if (currentFilter === 'paused' && !allP) return false;
+        if (q) {
+          const hay = `${t.group_id || ''} ${t.clan_id || ''} ${t.clan_name || ''} ${t.region || ''} ${bots.map(b => (b.nickname || '') + ' ' + (b.uid || '')).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('visible-guild-count').textContent = String(filtered.length);
+
+      if (currentTeams.length === 0) {
+        grid.innerHTML = `<div class="lg:col-span-2 p-gutter-xl rounded-lg bg-surface-container-lowest/60 border border-outline-variant text-center flex flex-col items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-headline-lg text-outline">shield</span>
+          <div class="font-headline text-title-md text-on-surface">No active guilds yet</div>
+          <div class="text-body-sm text-on-surface-variant">Enter a Clan ID above and launch your first SR KING squad.</div>
+        </div>`;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="lg:col-span-2 p-gutter-xl rounded-lg bg-surface-container-lowest/60 border border-outline-variant text-center text-body-sm text-on-surface-variant">No squads match your filter or search.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(team => {
+        const clanId = String(team.clan_id || team.guild_id || '');
+        const groupId = String(team.group_id || clanId);
+        const region = String(team.region || 'BD').toUpperCase();
+        const cInfo = team.clan_info || (lastStats.clans && lastStats.clans[clanId]) || {};
+        const clanName = cInfo.clan_name || team.clan_name || ('Guild ' + clanId);
+
+        const bots = (team.bots_live || []).map(b => {
+          const live = accById[String(b.uid)] || accById[String(b.auth_uid)] || {};
+          return Object.assign({}, b, {
+            status: live.status || b.status || 'CONNECTING',
+            is_paused: live.is_paused !== undefined ? live.is_paused : b.is_paused,
+            active_matches: live.active_matches !== undefined ? Number(live.active_matches || 0) : Number(b.active_matches || 0),
+            matches_played: live.matches_played !== undefined ? Number(live.matches_played || 0) : Number(b.matches_played || 0),
+            clan_glory: Number(b.clan_glory || 0),
+          });
+        });
+
+        const totalBots = Number(team.count || bots.length || 0);
+        const onlineBots = bots.filter(b => !b.is_paused && isBotAlive(String(b.status || '').toUpperCase()));
+        const isPaused = bots.length > 0 && bots.every(b => b.is_paused || String(b.status || '').toUpperCase() === 'PAUSED');
+        const activeMatches = bots.length > 0 ? Math.max(0, ...bots.map(b => Number(b.active_matches || 0))) : Number(team.active_matches || 0);
+        const matchesDone = bots.length > 0 ? Math.max(0, ...bots.map(b => Number(b.matches_played || 0))) : Number(team.matches_played || 0);
+        const displayGlory = Number(team.group_glory !== undefined ? team.group_glory : bots.reduce((s, b) => s + b.clan_glory, 0));
+        const uptimeSec = Number(team.uptime_seconds || lastStats.uptime || 0);
+        const gained = Number(team.group_glory_gained || 0);
+        const rateHr = gained > 0 ? Math.round(gained / Math.max(0.05, uptimeSec / 3600)) : 0;
+
+        let badgeHtml = `<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error-container/70 border border-error/35 text-on-error-container font-mono text-mono-sm shrink-0">OFFLINE</span>`;
+        if (activeMatches > 0) {
+          badgeHtml = `<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary/15 border border-secondary/35 text-secondary font-mono text-mono-sm shrink-0"><span class="relative flex w-2 h-2"><span class="live-ring absolute inline-flex h-full w-full rounded-full bg-secondary"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span></span>IN MATCH (${activeMatches})</span>`;
+        } else if (onlineBots.some(b => String(b.status || '').toUpperCase().includes('SEARCH'))) {
+          badgeHtml = `<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary/15 border border-primary/35 text-primary font-mono text-mono-sm shrink-0"><span class="w-2 h-2 rounded-full bg-primary"></span>SEARCHING</span>`;
+        } else if (onlineBots.length > 0) {
+          badgeHtml = `<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary/15 border border-secondary/35 text-secondary font-mono text-mono-sm shrink-0"><span class="w-2 h-2 rounded-full bg-secondary"></span>RUNNING</span>`;
+        } else if (isPaused) {
+          badgeHtml = `<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning/15 border border-warning/35 text-warning font-mono text-mono-sm shrink-0">PAUSED</span>`;
+        }
+
+        const botIds = new Set([...(team.uids || []).map(String), ...(team.account_ids || []).map(String), groupId]);
+        let latestLog = 'Squad telemetry connected • waiting for match log';
+        for (let i = lastLogs.length - 1; i >= 0; i--) {
+          const m = String((lastLogs[i] && lastLogs[i].message) || '');
+          if (m && [...botIds].some(id => id && m.includes(id))) {
+            latestLog = `[${lastLogs[i].time || ''}] ${m}`;
+            break;
+          }
+        }
+
+        const botTiles = bots.slice(0, 4).map(b => {
+          const st = String(b.status || 'CONNECTING').toUpperCase();
+          let stLbl = 'ONLINE', stTone = 'text-secondary';
+          if (b.is_paused || st === 'PAUSED') { stLbl = 'PAUSED'; stTone = 'text-warning'; }
+          else if (b.active_matches > 0 || st.includes('IN_MATCH')) { stLbl = 'MATCH'; stTone = 'text-secondary'; }
+          else if (st.includes('SEARCH')) { stLbl = 'QUEUE'; stTone = 'text-primary'; }
+          else if (st.includes('ERR') || st.includes('OFF')) { stLbl = 'OFFLINE'; stTone = 'text-error'; }
+          else if (st.includes('CONNECT') || st.includes('JOIN') || st.includes('TEAM')) { stLbl = 'SYNC'; stTone = 'text-primary'; }
+
+          return `<div class="min-w-0 p-gutter-sm rounded-md bg-surface-container-low/70 border border-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs min-w-0">
+              <span class="font-label text-label-sm text-on-surface min-w-0 truncate">${esc(b.nickname || b.uid)}</span>
+              <span class="font-mono text-mono-sm ${stTone} shrink-0">${stLbl}</span>
+            </div>
+            <div class="flex items-center justify-between font-mono text-body-sm text-on-surface-variant tabular-nums">
+              <span>${b.matches_played} runs</span>
+              <span class="text-primary">+${b.clan_glory.toLocaleString()}</span>
+            </div>
+          </div>`;
+        }).join('');
+
+        return `
+        <article class="guild-item h-full p-gutter-lg rounded-lg glass-surface border border-outline-variant flex flex-col justify-between gap-gutter-md transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-primary/40">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-12 h-12 rounded-md overflow-hidden border border-primary/40 bg-surface-container-lowest shrink-0">
+                  <img src="${CREST_URL}" onerror="this.onerror=null;this.src='/assets/guild-emblem.png';" alt="" class="w-full h-full object-cover">
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-title-md text-on-surface truncate">${esc(clanName)}</h3>
+                  <p class="font-mono text-mono-sm text-primary tabular-nums truncate">ID ${esc(clanId)} • ${esc(region)} • #${esc(groupId)}</p>
+                </div>
+              </div>
+              ${badgeHtml}
+            </header>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-xs p-gutter-sm rounded-md bg-surface-container-lowest/75 border border-outline-variant">
+              <div class="px-gutter-sm py-gutter-xs">
+                <div class="text-label-sm text-outline">Matches</div>
+                <div class="font-mono text-mono-lg text-on-surface tabular-nums">${matchesDone.toLocaleString()}</div>
+              </div>
+              <div class="px-gutter-sm py-gutter-xs">
+                <div class="text-label-sm text-outline">${rateHr > 0 ? 'Glory/hr' : 'Uptime'}</div>
+                <div class="font-mono text-mono-lg text-secondary tabular-nums">${rateHr > 0 ? ('+' + fmtNum(rateHr)) : fmtUptime(uptimeSec)}</div>
+              </div>
+              <div class="px-gutter-sm py-gutter-xs">
+                <div class="text-label-sm text-outline">Squad</div>
+                <div class="font-mono text-mono-lg text-on-surface tabular-nums">${onlineBots.length}/${totalBots}</div>
+              </div>
+              <div class="px-gutter-sm py-gutter-xs">
+                <div class="text-label-sm text-outline">Glory</div>
+                <div class="font-mono text-mono-lg text-primary tabular-nums">${fmtNum(displayGlory)}</div>
+              </div>
+            </div>
+
+            ${botTiles ? `<div class="grid grid-cols-2 gap-gutter-sm">${botTiles}</div>` : ''}
+
+            <div class="flex items-center gap-gutter-sm font-mono text-body-sm text-on-surface-variant min-w-0">
+              <span class="w-2 h-2 rounded-full ${activeMatches > 0 ? 'bg-secondary' : 'bg-primary'} shrink-0"></span>
+              <span class="truncate">${esc(latestLog)}</span>
+            </div>
+          </div>
+
+          <footer class="grid grid-cols-4 gap-gutter-xs pt-gutter-md border-t border-outline-variant">
+            <button type="button" onclick="restartGuild('${esc(groupId)}')" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm transition-transform duration-state-change active:scale-95">Restart</button>
+            <button type="button" onclick="togglePauseGuild('${esc(groupId)}')" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm transition-transform duration-state-change active:scale-95">${isPaused ? 'Resume' : 'Pause'}</button>
+            <button type="button" onclick="openSquadModal('${esc(groupId)}','${esc(clanId)}','${esc(clanName)}','${esc(region)}')" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-primary/30 text-primary font-label text-label-sm transition-transform duration-state-change active:scale-95">Squad</button>
+            <button type="button" onclick="deleteGuild('${esc(groupId)}')" class="px-gutter-sm py-gutter-xs rounded-sm bg-error-container/70 border border-error/30 text-on-error-container font-label text-label-sm transition-transform duration-state-change active:scale-95">Stop</button>
+          </footer>
+        </article>`;
+      }).join('');
+    }
+
+    function confirmModal(title, msg, isDanger = false) {
+      const m = document.getElementById('confirm-modal');
+      document.getElementById('cm-title').textContent = title;
+      document.getElementById('cm-msg').textContent = msg;
+      const yes = document.getElementById('cm-yes');
+      yes.className = isDanger
+        ? 'py-gutter-sm rounded-md bg-error-container border border-error/40 text-on-error-container font-label text-label-sm'
+        : 'py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-sm';
+      m.hidden = false;
+      return new Promise(res => {
+        const done = v => { m.hidden = true; res(v); };
+        yes.onclick = () => done(true);
+        document.getElementById('cm-no').onclick = () => done(false);
+        m.onclick = e => { if (e.target === m) done(false); };
+      });
+    }
+
+    async function handleLaunch(e) {
+      e.preventDefault();
+      const clan = document.getElementById('launch-clan').value.trim();
+      const region = document.getElementById('launch-region').value;
+      const count = parseInt(document.getElementById('launch-bots').value, 10) || 4;
+      if (!clan) { showToast('Enter a valid Clan ID', 'error'); return; }
+      if (Number(me.credits || 0) < count) { showToast('Insufficient credits', 'error'); return; }
+
+      const btn = document.getElementById('launch-submit-btn');
+      const txt = document.getElementById('launch-btn-text');
+      btn.dataset.loading = 'true';
+      btn.disabled = true;
+      txt.textContent = 'Starting Squad...';
+
+      document.getElementById('lm-meta').textContent = 'Clan ' + clan + ' • ' + region + ' • ' + count + ' bots';
+      document.getElementById('lm-stage').textContent = 'Connecting to ' + region + ' server...';
+      document.getElementById('lm-count').textContent = '0/' + count;
+      document.getElementById('lm-bar').style.width = '12%';
+      document.getElementById('launch-modal').hidden = false;
+
+      launchStartedAt = Date.now();
+      if (launchTimerInt) clearInterval(launchTimerInt);
+      launchTimerInt = setInterval(() => {
+        const sec = Math.max(0, Math.floor((Date.now() - launchStartedAt) / 1000));
+        document.getElementById('lm-elapsed').textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+      }, 500);
+
+      try {
+        const r = await fetch('/api/user/start_guild', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ guild_id: clan, count, region })
+        });
+        const d = await r.json();
+        if (!d.ok) {
+          showToast(d.error || 'Launch failed', 'error');
+          closeLaunchModal();
+          return;
+        }
+        showToast('Deploying ' + count + '-bot squad for ' + clan, 'success');
+        await loadMe();
+
+        let finished = false;
+        const poll = async () => {
+          if (finished) return;
+          try {
+            const pr = await fetch('/api/progress');
+            const pd = await pr.json();
+            const meta = pd.create_meta || {};
+            const done = Number(meta.done || 0);
+            const tot = Number(meta.total || count);
+            const step = Number(meta.step || 1);
+            document.getElementById('lm-count').textContent = done + '/' + tot;
+            document.getElementById('lm-stage').textContent = meta.stage_text || 'Creating accounts...';
+            document.getElementById('lm-bar').style.width = (step >= 3 ? 96 : Math.max(15, Math.round((done / Math.max(1, tot)) * 85))) + '%';
+            if (!pd.creating && (Date.now() - launchStartedAt) > 1200) {
+              finished = true;
+              document.getElementById('lm-bar').style.width = '100%';
+              document.getElementById('lm-stage').textContent = 'Squad deployed and active!';
+              loadBots();
+              setTimeout(closeLaunchModal, 1100);
+            }
+          } catch (_) {}
+        };
+        if (launchPollInt) clearInterval(launchPollInt);
+        launchPollInt = setInterval(poll, 700);
+        poll();
+      } catch (_) {
+        showToast('Network error', 'error');
+        closeLaunchModal();
+      }
+    }
+
+    function closeLaunchModal() {
+      if (launchTimerInt) { clearInterval(launchTimerInt); launchTimerInt = null; }
+      if (launchPollInt) { clearInterval(launchPollInt); launchPollInt = null; }
+      document.getElementById('launch-modal').hidden = true;
+      const btn = document.getElementById('launch-submit-btn');
+      btn.dataset.loading = 'false';
+      updateLaunchButton();
+    }
+
+    async function restartGuild(gid) {
+      if (!(await confirmModal('Restart Squad #' + gid, 'Reconnect all bots in Squad #' + gid + ' and restart matchmaking?'))) return;
+      try {
+        await fetch('/api/team/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ group_id: gid, action: 'restart' }) });
+        showToast('Restarting Squad #' + gid + '...', 'info');
+        setTimeout(loadBots, 1000);
+      } catch (_) { showToast('Restart failed', 'error'); }
+    }
+
+    async function togglePauseGuild(gid) {
+      try {
+        await fetch('/api/team/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ group_id: gid, action: 'toggle_pause' }) });
+        showToast('Updated Squad #' + gid, 'info');
+        setTimeout(loadBots, 500);
+      } catch (_) { showToast('Action failed', 'error'); }
+    }
+
+    async function deleteGuild(gid) {
+      if (!(await confirmModal('Stop & Remove Squad #' + gid, 'Stop all bots and permanently delete Squad #' + gid + '?', true))) return;
+      try {
+        await fetch('/api/team/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ group_id: gid }) });
+        showToast('Squad #' + gid + ' stopped and removed', 'success');
+        setTimeout(loadBots, 600);
+      } catch (_) { showToast('Delete failed', 'error'); }
+    }
+
+    async function togglePauseAllUser() {
+      if (!currentTeams.length) { showToast('No active squads', 'info'); return; }
+      const allP = currentTeams.every(t => (t.bots_live || []).length > 0 && (t.bots_live || []).every(b => b.is_paused || String(b.status || '').toUpperCase() === 'PAUSED'));
+      const action = allP ? 'resume' : 'pause';
+      for (const t of currentTeams) {
+        const gid = String(t.group_id || t.clan_id || '');
+        if (!gid) continue;
+        try {
+          await fetch('/api/team/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ group_id: gid, action }) });
+        } catch (_) {}
+      }
+      showToast(allP ? 'All squads resumed' : 'All squads paused', 'info');
+      setTimeout(loadBots, 600);
+    }
+
+    async function openSquadModal(gid, clanId, name, region) {
+      document.getElementById('modal-guild-name').textContent = name || ('Squad #' + gid);
+      document.getElementById('modal-guild-meta').textContent = 'ID ' + clanId + ' • ' + region + ' • #' + gid;
+      const body = document.getElementById('squad-modal-body');
+      body.innerHTML = '<div class="p-gutter-md rounded-md bg-surface-container-lowest/80 border border-outline-variant text-center">Loading squad credentials...</div>';
+      document.getElementById('squad-modal').hidden = false;
+
+      try {
+        const r = await fetch('/api/user/squad_info?group_id=' + encodeURIComponent(gid) + '&clan_id=' + encodeURIComponent(clanId));
+        const d = await r.json();
+        if (!d.ok) { body.innerHTML = '<div class="text-error">' + esc(d.error || 'Failed to load') + '</div>'; return; }
+        const bots = Array.isArray(d.bots) ? d.bots : [];
+        currentSquadExport = { clanId: gid || clanId, bots };
+        if (!bots.length) {
+          body.innerHTML = '<div class="p-gutter-md rounded-md bg-surface-container-lowest/80 border border-outline-variant text-center">No bot credentials available yet.</div>';
+          return;
+        }
+        body.innerHTML = bots.map((b, i) => `
+          <div class="p-gutter-md rounded-md bg-surface-container-lowest/80 border border-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex justify-between text-on-surface font-bold"><span>Slot ${i + 1}: ${esc(b.nickname || 'Bot')}</span><span class="text-primary">Lv.${Number(b.level || 1)}</span></div>
+            <div class="flex justify-between"><span>Account ID</span><span class="text-on-surface">${esc(b.account_id || '—')}</span></div>
+            <div class="flex justify-between"><span>UID</span><span class="text-on-surface">${esc(b.auth_uid || '—')}</span></div>
+            <div class="flex justify-between"><span>Password</span><span class="text-secondary">${esc(b.password || '—')}</span></div>
+          </div>
+        `).join('');
+      } catch (_) {
+        body.innerHTML = '<div class="text-error">Network error loading credentials.</div>';
+      }
+    }
+
+    function closeSquadModal() { document.getElementById('squad-modal').hidden = true; }
+
+    function copyAllSquadCredentials() {
+      if (!currentSquadExport || !currentSquadExport.bots.length) { showToast('No credentials to copy', 'error'); return; }
+      const text = currentSquadExport.bots.map((b, i) => `Slot ${i + 1}: ${b.nickname} | UID: ${b.auth_uid} | Pass: ${b.password}`).join('\n');
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast('Squad credentials copied', 'success'));
+      else showToast('Clipboard unavailable', 'info');
+    }
+
+    function downloadSquadInfo() {
+      if (!currentSquadExport || !currentSquadExport.bots.length) { showToast('No squad data to download', 'error'); return; }
+      const lines = ['SR KING GLORY — SQUAD INFO', 'Squad: ' + currentSquadExport.clanId, '', ...currentSquadExport.bots.flatMap((b, i) => [
+        'BOT ' + (i + 1), 'Name: ' + (b.nickname || ''), 'Level: ' + (b.level || 0), 'Region: ' + (b.region || ''),
+        'Account ID: ' + (b.account_id || ''), 'UID: ' + (b.auth_uid || ''), 'Password: ' + (b.password || ''), 'JWT Token: ' + (b.token || ''), ''
+      ])];
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'SR-KING-GLORY-Squad-' + String(currentSquadExport.clanId).replace(/[^a-z0-9_-]/gi, '_') + '.txt';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Squad credentials downloaded', 'success');
+    }
+
+    async function redeemCoupon(e) {
+      e.preventDefault();
+      const code = document.getElementById('coupon-code').value.trim().toUpperCase();
+      const msg = document.getElementById('redeem-msg');
+      msg.textContent = '';
+      if (!code) return;
+      try {
+        const r = await fetch('/api/user/redeem', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+        const d = await r.json();
+        if (d.ok) {
+          msg.className = 'text-body-sm font-label text-secondary';
+          msg.textContent = '+' + d.credits_added + ' credits added. New balance: ' + d.new_balance;
+          document.getElementById('coupon-code').value = '';
+          showToast('Coupon redeemed: +' + d.credits_added + ' credits', 'success');
+          await loadMe();
+        } else {
+          msg.className = 'text-body-sm font-label text-error';
+          msg.textContent = d.error || 'Invalid coupon';
+          showToast(d.error || 'Invalid coupon', 'error');
+        }
+      } catch (_) { showToast('Network error', 'error'); }
+    }
+
+    async function loadHistory() {
+      const box = document.getElementById('history-list');
+      try {
+        const r = await fetch('/api/user/history');
+        const d = await r.json();
+        if (!d.ok || !d.history || !d.history.length) {
+          box.innerHTML = '<div class="p-gutter-md rounded-md bg-surface-container-low/70 border border-outline-variant text-center text-body-sm text-on-surface-variant">No squad deployments recorded yet.</div>';
+          return;
+        }
+        box.innerHTML = d.history.map(h => {
+          const ts = h.at ? new Date(h.at * 1000).toLocaleString() : '—';
+          return `<div class="flex items-center justify-between p-gutter-md rounded-md bg-surface-container-low/70 border border-outline-variant gap-gutter-sm">
+            <div class="min-w-0">
+              <div class="font-label text-label-lg text-on-surface truncate">${esc(h.guild_name || ('Guild ' + h.guild_id))}</div>
+              <div class="font-mono text-body-sm text-outline">ID ${esc(h.guild_id)} • ${esc(h.region || 'BD')} • ${esc(ts)}</div>
+            </div>
+            <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0">${Number(h.count || 0)} bots</span>
+          </div>`;
+        }).join('');
+      } catch (_) {
+        box.innerHTML = '<div class="p-gutter-md text-error text-body-sm">Could not load history.</div>';
+      }
+    }
+
+    async function changePassword(e) {
+      e.preventDefault();
+      const old_password = document.getElementById('pw-old').value;
+      const new_password = document.getElementById('pw-new').value;
+      const confirm = document.getElementById('pw-confirm').value;
+      const msg = document.getElementById('pw-msg');
+      msg.textContent = '';
+      if (new_password !== confirm) { msg.className = 'text-body-sm text-error'; msg.textContent = 'New passwords do not match.'; return; }
+      if (new_password.length < 4) { msg.className = 'text-body-sm text-error'; msg.textContent = 'Password must be at least 4 characters.'; return; }
+      try {
+        const r = await fetch('/api/user/change_password', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ old_password, new_password }) });
+        const d = await r.json();
+        if (d.ok) {
+          msg.className = 'text-body-sm text-secondary';
+          msg.textContent = 'Password updated successfully.';
+          document.getElementById('pw-old').value = '';
+          document.getElementById('pw-new').value = '';
+          document.getElementById('pw-confirm').value = '';
+          showToast('Password updated', 'success');
+        } else {
+          msg.className = 'text-body-sm text-error';
+          msg.textContent = d.error || 'Failed to update password';
+        }
+      } catch (_) { showToast('Network error', 'error'); }
+    }
+
+    async function checkNotices() {
+      try {
+        const dismissed = new Set(JSON.parse(localStorage.getItem('srk_notices') || '[]'));
+        const r = await fetch('/api/notices');
+        const d = await r.json();
+        if (!d.ok || !d.notices || !d.notices.length) return;
+        const n = d.notices.find(x => !dismissed.has(x.title));
+        if (!n) return;
+        document.getElementById('notice-title').textContent = n.title;
+        document.getElementById('notice-msg').textContent = n.message;
+        document.getElementById('notice-modal').hidden = false;
+      } catch (_) {}
+    }
+
+    function dismissNoticeModal() {
+      try {
+        const t = document.getElementById('notice-title').textContent;
+        const dismissed = new Set(JSON.parse(localStorage.getItem('srk_notices') || '[]'));
+        dismissed.add(t);
+        localStorage.setItem('srk_notices', JSON.stringify([...dismissed]));
+      } catch (_) {}
+      document.getElementById('notice-modal').hidden = true;
+    }
+
+    async function manualRefresh() {
+      await Promise.all([loadMe(), loadBots()]);
+      showToast('Telemetry synced from SR KING engine', 'success');
+    }
+
+    async function logout() {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      location.href = '/';
+    }
+
+    function showToast(msg, type) {
+      const wrap = document.getElementById('toast-wrap');
+      const el = document.createElement('div');
+      const tone = type === 'error' ? 'border-error/40 text-error' : (type === 'success' ? 'border-secondary/40 text-secondary' : 'border-primary/40 text-primary');
+      el.className = 'anim-rise px-gutter-md py-gutter-sm rounded-md glass-dock border font-label text-label-sm shadow-lg ' + tone;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    setInterval(() => {
+      const el = document.getElementById('last-synced-label');
+      if (el && lastBotFetch) {
+        const s = Math.max(0, Math.floor((Date.now() - lastBotFetch) / 1000));
+        el.textContent = 'Synced ' + s + 's ago';
+      }
+    }, 1000);
+
+    setInterval(() => {
+      if (document.visibilityState === 'visible' && !document.getElementById('panel-home').hidden) {
+        loadBots();
+      }
+    }, 3000);
+
+    setInterval(() => {
+      if (document.visibilityState === 'visible') loadMe();
+    }, 25000);
+
+    loadMe().then(ok => { if (ok) { loadBots(); checkNotices(); } });
+  </script>
+
+</body></html>
